@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Integrada de Análisis Estocástico y Teoría de Juegos Electorales</title>
+    <!-- Carga de Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Definición de colores y configuraciones para Neo-Futurismo */
+        :root {
+            --color-cian: #00FFFF; /* Cian Intenso */
+            --color-dark: #111827; /* Fondo oscuro */
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-dark);
+        }
+
+        /* Estilo para el texto Hero Cian Intenso y el efecto de brillo */
+        .hero-glow {
+            color: var(--color-cian);
+            text-shadow: 0 0 10px var(--color-cian), 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Estilo para los cajones 3D con animación */
+        .accordion-item {
+            background-color: #1f2937; /* Darker background for the drawer */
+            border: 1px solid rgba(0, 255, 255, 0.2); /* Cian border for definition */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transitions */
+            transform: perspective(1000px) rotateX(0deg);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2), 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Efecto 3D en hover y enfoque (simulando un "levantamiento") */
+        .accordion-item:hover, .accordion-item.active {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), 0 10px 25px rgba(0, 0, 0, 0.5);
+            transform: perspective(1000px) translateY(-5px) rotateX(0deg);
+            border-color: var(--color-cian);
+        }
+
+        /* Estilo del contenido */
+        .accordion-content {
+            background-color: #111827; /* Fondo más oscuro para el contenido */
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 1000px; /* Suficientemente grande para el contenido */
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        /* Estilo del botón (header del acordeón) */
+        .accordion-header {
+            background-color: #374151;
+            transition: background-color 0.2s;
+        }
+
+        .accordion-item.active .accordion-header {
+            background-color: #00FFFF33; /* Cian semi-transparente cuando está activo */
+        }
+
+        /* Icono de flecha animado */
+        .arrow-icon {
+            transition: transform 0.3s;
+        }
+
+        .accordion-item.active .arrow-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Header Container con Título Centrado --><header class="relative mb-12 pt-4">
+            <!-- Título Principal - Centrado --><div class="text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold hero-glow tracking-tight uppercase">
+                    TUTORIAL COMPLETO: MODELACIÓN DE ELECCIONES
+                </h1>
+                <p class="text-xl sm:text-2xl mt-3 text-gray-400">
+                    Plataforma Integrada de Análisis Estocástico y Teoría de Juegos Electorales
+                </p>
+            </div>
+        </header>
+
+        <!-- Accordion Container --><div id="accordion-container" class="space-y-6">
+
+            <!-- 1. INTRODUCCIÓN A LA PLATAFORMA --><div class="accordion-item rounded-xl shadow-xl" data-index="1">
+                <button class="accordion-header flex justify-between items-center w-full p-6 text-left rounded-xl hover:bg-gray-700 focus:outline-none">
+                    <span class="text-xl font-bold text-white tracking-wider">
+                        01. INTRODUCCIÓN A LA PLATAFORMA
+                    </span>
+                    <svg class="arrow-icon w-6 h-6 text-gray-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="accordion-content px-6">
+                    <p class="text-lg mb-4 leading-relaxed">
+                        La plataforma <strong class="hero-glow">"Modelación de Elecciones"</strong> es una herramienta integral desarrollada por DataFlow IA que combina análisis estocásticos avanzados con teoría de juegos para modelar y pronosticar procesos electorales. Se compone de 8 módulos interactivos diseñados con una arquitectura modular, permitiendo a usuarios explorar escenarios complejos con datos en tiempo real.
+                    </p>
+                    <p class="text-sm italic text-gray-400">
+                        Acceso: <a href="https://rodtechldata.github.io/Modelacion-Elecciones/" target="_blank" class="text-cyan-400 hover:underline">https://rodtechldata.github.io/Modelacion-Elecciones/</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. ARQUITECTURA GENERAL DE LA PLATAFORMA --><div class="accordion-item rounded-xl shadow-xl" data-index="2">
+                <button class="accordion-header flex justify-between items-center w-full p-6 text-left rounded-xl hover:bg-gray-700 focus:outline-none">
+                    <span class="text-xl font-bold text-white tracking-wider">
+                        02. ARQUITECTURA GENERAL (Módulos Principales)
+                    </span>
+                    <svg class="arrow-icon w-6 h-6 text-gray-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="accordion-content px-6">
+                    <p class="mb-4 text-lg">La página principal presenta 8 módulos principales organizados en 3 filas:</p>
+                    
+                    <h3 class="text-lg font-semibold text-cyan-400 mt-4 mb-2">Fila 1 (Modelos Base):</h3>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li class="flex items-start"><span class="mr-2 hero-glow">·</span> <strong class="text-white">Ver Estocástico:</strong> Análisis de parámetros estocásticos.</li>
+                        <li class="flex items-start"><span class="mr-2 hero-glow">·</span> <strong class="text-white">Ver Teoría de Juegos:</strong> Modelo de teoría de juegos electoral.</li>
+                        <li class="flex items-start"><span class="mr-2 hero-glow">·</span> (Espacio reservado)</li>
+                    </ul>
+
+                    <h3 class="text-lg font-semibold text-cyan-400 mt-4 mb-2">Fila 2 (Visualización y Simulación):</h3>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li class="flex items-start"><span class="mr-2 hero-glow">·</span> <strong class="text-white">Dashboard Analítico:</strong> Visualización integral de datos.</li>
+                        <li class="flex items-start"><span class="mr-2 hero-glow">·</span> <strong class="text-white">Simulador Estocástico:</strong> Movimiento Browniano y trayectorias.</li>
+                        <li class="flex items-start"><span class="mr-2 hero-glow">·</span> (Espacio reservado)</li>
+                    </ul>
+
+                    <h3 class="text-lg font-semibold text-cyan-400 mt-4 mb-2">Fila 3 (Herramientas Auxiliares):</h3>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li class="flex items-start"><span class="mr-2 hero-glow">·</span> <strong class="text-white">Calculadora Juegos:</strong> Análisis Nash Equilibrium.</li>
+                        <li class="flex items-start"><span class="mr-2 hero-glow">·</span> <strong class="text-white">Herramienta de Encuestas:</strong> Metodología y márgenes de error.</li>
+                        <li class="flex items-start"><span class="mr-2 hero-glow">·</span> <strong class="text-white">Mapas Electorales:</strong> Análisis geográfico.</li>
+                        <li class="flex items-start"><span class="mr-2 hero-glow">·</span> <strong class="text-white">Motor de Pronósticos:</strong> Proyecciones predictivas.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. MÓDULO 1: ANÁLISIS DE PARÁMETROS ESTOCÁSTICOS --><div class="accordion-item rounded-xl shadow-xl" data-index="3">
+                <button class="accordion-header flex justify-between items-center w-full p-6 text-left rounded-xl hover:bg-gray-700 focus:outline-none">
+                    <span class="text-xl font-bold text-white tracking-wider">
+                        03. MÓDULO 1: ANÁLISIS DE PARÁMETROS ESTOCÁSTICOS
+                    </span>
+                    <svg class="arrow-icon w-6 h-6 text-gray-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="accordion-content px-6">
+                    <p class="mb-4">Este módulo enseña los fundamentos de los modelos estocásticos mediante simulación interactiva en tiempo real. Permite ajustar parámetros y observar inmediatamente cómo afectan las trayectorias futuras.</p>
+                    
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-2">1.1 Control de Factores (Panel Izquierdo)</h3>
+                    <div class="ml-4 space-y-3 p-4 border border-gray-700 rounded-lg">
+                        <div class="text-sm"><strong class="text-white">Deriva Kast (μA): -0.5 a 0.5</strong>
+                            <ul class="list-disc list-inside ml-4 text-gray-400">
+                                <li>Representa la tasa de cambio promedio del factor Kast (Default: 0.10).</li>
+                                <li>$\mu > 0$: Tendencia positiva; $\mu < 0$: Tendencia negativa.</li>
+                            </ul>
+                        </div>
+                        <div class="text-sm"><strong class="text-white">Volatilidad Kast ($\sigma$A): 0.01 a 0.5</strong>
+                            <ul class="list-disc list-inside ml-4 text-gray-400">
+                                <li>Magnitud de fluctuaciones aleatorias o incertidumbre (Default: 0.20).</li>
+                                <li>$\sigma$ alta: Factor errático; $\sigma$ baja: Factor predecible.</li>
+                            </ul>
+                        </div>
+                        <div class="text-sm italic text-gray-500">
+                            (Deriva y Volatilidad Jara ($\mu$B, $\sigma$B) deshabilitados en versión actual).
+                        </div>
+                    </div>
+
+                    <h3 class="text-lg font-semibold text-cyan-400 mt-6 mb-2">1.2 Definiciones Clave (Panel Derecho)</h3>
+                    <ul class="space-y-3">
+                        <li class="border-b border-gray-700 pb-2"><strong class="text-white hero-glow">▲ Deriva (Drift, $\mu$)</strong>: Tasa de cambio promedio y dirección del factor. Componente: Determinista. Efecto: Mueve el centro de gravedad de trayectorias.</li>
+                        <li class="border-b border-gray-700 pb-2"><strong class="text-white hero-glow">❉ Volatilidad (Volatility, $\sigma$)</strong>: Magnitud de fluctuaciones aleatorias o incertidumbre. Componente: Estocástico (ruido). Efecto: Aumenta/reduce la separación entre trayectorias.</li>
+                    </ul>
+                    
+                    <h3 class="text-lg font-semibold text-cyan-400 mt-6 mb-2">1.3 Visualización de Trayectorias</h3>
+                    <p class="text-sm mb-4">Se visualizan 10 trayectorias simuladas del Factor Kast (A). Se actualiza automáticamente al ajustar los parámetros. Botón: <strong class="text-white">"↻ Recalcular Trayectorias"</strong>.</p>
+                    
+                    <h3 class="text-lg font-semibold text-cyan-400 mt-6 mb-2">Concepto Educativo Clave</h3>
+                    <p class="text-white bg-gray-800 p-3 rounded-lg border border-cyan-500/50">
+                        Este módulo enseña por qué la <strong class="hero-glow">volatilidad ($\sigma$)</strong> (incertidumbre electoral) es crítica en pronósticos. A mayor volatilidad, mayor amplitud de posibles resultados, lo que hace que los pronósticos sean menos confiables.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4. MÓDULO 2: MODELO DE TEORÍA DE JUEGOS ELECTORAL --><div class="accordion-item rounded-xl shadow-xl" data-index="4">
+                <button class="accordion-header flex justify-between items-center w-full p-6 text-left rounded-xl hover:bg-gray-700 focus:outline-none">
+                    <span class="text-xl font-bold text-white tracking-wider">
+                        04. MÓDULO 2: TEORÍA DE JUEGOS ELECTORAL
+                    </span>
+                    <svg class="arrow-icon w-6 h-6 text-gray-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="accordion-content px-6">
+                    <p class="mb-4">Modela las estrategias de campaña de dos candidatos como un juego simultáneo, calculando matrices de pago y probabilidades de victoria.</p>
+                    
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-2">2.2 Configuración del Modelo</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong class="text-white">Estrategias (A y B)</strong>: BD (Base Dura) o MC (Moderación y Centro).</li>
+                        <li><strong class="text-white">Bases de Apoyo (%)</strong>: Campos numéricos para Base Kast (A, Default 45) y Base Jara (B, Default 43).</li>
+                        <li><strong class="text-white">Parámetros Estocásticos</strong>: Sigma (ruido, 0.015), Iteraciones Monte Carlo (5000), Pasos de tiempo (24).</li>
+                    </ul>
+
+                    <h3 class="text-lg font-semibold text-cyan-400 mt-6 mb-2">2.3/2.5 Matriz de Juego 2×2 (Resultados de Ejemplo)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-400 rounded-lg overflow-hidden border border-cyan-600/50">
+                            <thead class="text-xs text-white uppercase bg-cyan-700/50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Candidato A \ Candidato B</th>
+                                    <th scope="col" class="px-6 py-3 text-center">B: BD</th>
+                                    <th scope="col" class="px-6 py-3 text-center">B: MC</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">A: BD</th>
+                                    <td class="px-6 py-4 text-center">A: 19.8% / B: 80.2%</td>
+                                    <td class="px-6 py-4 text-center">A: 0.0% / B: 100.0%</td>
+                                </tr>
+                                <tr class="bg-gray-800">
+                                    <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">A: MC</th>
+                                    <td class="px-6 py-4 text-center">A: 100.0% / B: 0.0%</td>
+                                    <td class="px-6 py-4 text-center">A: 6.8% / B: 93.2%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="mt-2 text-xs italic text-gray-500">Cada celda muestra la Probabilidad de Victoria (A / B) para la combinación de estrategias.</p>
+
+                    <h3 class="text-lg font-semibold text-cyan-400 mt-6 mb-2">Conceptos Educativos - Teoría de Juegos</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong class="text-white">Equilibrio de Nash</strong>: Perfil de estrategias donde ningún jugador puede mejorar cambiando unilateralmente.</li>
+                        <li><strong class="text-white">Estrategia Dominante</strong>: Estrategia óptima sin importar lo que haga el oponente.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 5. MÓDULO 3: DASHBOARD ANALÍTICO --><div class="accordion-item rounded-xl shadow-xl" data-index="5">
+                <button class="accordion-header flex justify-between items-center w-full p-6 text-left rounded-xl hover:bg-gray-700 focus:outline-none">
+                    <span class="text-xl font-bold text-white tracking-wider">
+                        05. MÓDULO 3: DASHBOARD ANALÍTICO
+                    </span>
+                    <svg class="arrow-icon w-6 h-6 text-gray-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="accordion-content px-6">
+                    <p class="mb-4">Dashboard integrado que visualiza estadísticas electorales globales, parámetros de entrada y resumen de escenarios en tiempo real.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <!-- Estadísticas Globales --><div class="p-4 bg-gray-800 rounded-lg border border-cyan-500/30">
+                            <p class="text-xs uppercase text-gray-400">Votación Proyectada</p>
+                            <p class="text-2xl font-bold hero-glow">903.448</p>
+                            <p class="text-xs uppercase text-gray-400 mt-2">Participación Promedio</p>
+                            <p class="text-xl font-bold text-white">75.2%</p>
+                        </div>
+                        <!-- Parámetros de Entrada --><div class="p-4 bg-gray-800 rounded-lg border border-cyan-500/30">
+                            <p class="text-sm font-semibold text-white">Parámetros de Entrada:</p>
+                            <p class="text-xs text-gray-400">Media de Votos (miles): <span class="text-cyan-400">1000</span></p>
+                            <p class="text-xs text-gray-400">Desviación Estándar: <span class="text-cyan-400">200</span></p>
+                            <p class="text-xs text-gray-400">Candidatos: <span class="text-cyan-400">3</span></p>
+                            <button class="mt-2 w-full py-1 bg-cyan-600 text-white font-semibold rounded-md hover:bg-cyan-700 transition">Generar Datos</button>
+                        </div>
+                        <!-- Resumen de Escenario --><div class="p-4 bg-gray-800 rounded-lg border border-cyan-500/30">
+                            <p class="text-sm font-semibold text-white">Clasificación del Escenario:</p>
+                            <p class="text-2xl font-bold hero-glow">Neutral</p>
+                            <p class="text-xs uppercase text-gray-400 mt-2">Volatilidad Observada</p>
+                            <p class="text-xl font-bold text-white">Baja</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-lg font-semibold text-cyan-400 mt-6 mb-2">Visualización de Datos (Gráficos)</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li><strong class="text-white">Gráfico 1: Distribución de Votos por Candidato</strong> (Barras Agrupadas: Votos Proyectados vs. Candidatos).</li>
+                        <li><strong class="text-white">Gráfico 2: Variación de Participación</strong> (Líneas: Participación (%) vs. Períodos de tiempo). Rango Y: 70-80%.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 6. MÓDULO 4: SIMULADOR DE MODELOS ESTOCÁSTICOS (INTRO) --><div class="accordion-item rounded-xl shadow-xl" data-index="6">
+                <button class="accordion-header flex justify-between items-center w-full p-6 text-left rounded-xl hover:bg-gray-700 focus:outline-none">
+                    <span class="text-xl font-bold text-white tracking-wider">
+                        06. MÓDULO 4: SIMULADOR DE MODELOS ESTOCÁSTICOS
+                    </span>
+                    <svg class="arrow-icon w-6 h-6 text-gray-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="accordion-content px-6">
+                    <p class="mb-4">Genera trayectorias de movimiento Browniano geométrico (GBM) aplicado a procesos electorales. Permite visualizar múltiples posibles recorridos de intención de voto.</p>
+
+                    <h3 class="text-lg font-semibold text-cyan-400 mt-6 mb-2">4.2 Panel de Parámetros de Control (Izquierda)</h3>
+                    <div class="ml-4 space-y-2">
+                        <p><strong class="text-white">Drift ($\mu$) - Tendencia</strong>: Valor 0.05. Rango: [Dependiente del modelo].</p>
+                        <p class="italic text-gray-500">Nota: Información de rango incompleta en la fuente.</p>
+                    </div>
+                    
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer --><footer class="mt-16 pt-6 border-t border-gray-700 text-center text-gray-500">
+            <p class="text-sm">www.dataflowia.com | contacto@dataflowia.com</p>
+            <p class="text-xs mt-1">&copy; 2025 todos los derechos reservados</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript para la funcionalidad del Acordeón --><script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const accordionItems = document.querySelectorAll('.accordion-item');
+
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                
+                header.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+
+                    // Cierra todos los elementos
+                    accordionItems.forEach(i => {
+                        i.classList.remove('active');
+                        // Se podría añadir una animación de "depresión" aquí si se quisiera
+                    });
+
+                    // Abre el elemento clicado si no estaba activo
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
